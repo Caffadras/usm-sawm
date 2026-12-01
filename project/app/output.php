@@ -74,31 +74,81 @@ function pageStart(string $title, ?array $user = null): void
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{$title}</title>
+        <link rel="icon" href="/logo.svg">
         <style>
-            :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-            body { max-width: 900px; margin: 0 auto 2rem; padding: 0 1rem; line-height: 1.5; }
-            .mode { margin: 0 -1rem 1rem; padding: .5rem 1rem; color: #fff; }
-            .mode a { color: #fff; margin-left: 1rem; }
-            .safe { background: #2e7d32; }
-            .vuln { background: #c62828; }
-            nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center;
-                  padding-bottom: .5rem; border-bottom: 1px solid #8888; }
-            nav form { margin-left: auto; }
-            form { margin: .5rem 0; }
+            :root {
+                --bg: #f4f6fb; --card: #fff; --text: #1f2937; --muted: #6b7280;
+                --line: #e5e7eb; --accent: #2563eb; --on-accent: #fff;
+                --red: #c62828; --green: #2e7d32;
+                color-scheme: light dark; font-family: system-ui, sans-serif;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #111827; --card: #1f2937; --text: #e5e7eb; --muted: #9ca3af;
+                    --line: #374151; --accent: #60a5fa; --on-accent: #111827;
+                }
+            }
+            body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+            a { color: var(--accent); }
+
+            .mode { padding: .4rem 1rem; color: #fff; text-align: center; font-size: .9rem; }
+            .mode a { color: #fff; margin-left: 1rem; font-weight: bold; }
+            .safe { background: var(--green); }
+            .vuln { background: var(--red); }
+
+            header { background: var(--card); border-bottom: 1px solid var(--line); }
+            .bar { max-width: 960px; margin: 0 auto; padding: .6rem 1rem; display: flex;
+                   flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+            .brand { display: flex; align-items: center; gap: .5rem; font-weight: 700;
+                     font-size: 1.1rem; color: var(--text); text-decoration: none; }
+            nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+            nav a { padding: .35rem .7rem; border-radius: 6px; color: var(--text); text-decoration: none; }
+            nav a:hover { background: var(--bg); }
+            nav a.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+            .who { margin: 0 0 0 auto; display: flex; align-items: center; gap: .5rem;
+                   color: var(--muted); font-size: .9rem; }
+
+            main { max-width: 960px; margin: 1.5rem auto; padding: 1.5rem; box-sizing: border-box;
+                   background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+            @media (max-width: 1000px) { main { margin: 1rem; } }
+            h1 { margin-top: 0; font-size: 1.5rem; }
+            h2 { font-size: 1.15rem; margin-top: 2rem; }
+
             table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-            th, td { border: 1px solid #8888; padding: .45rem; text-align: left; vertical-align: top; }
-            input, select, textarea, button { padding: .4rem; font: inherit; }
+            th, td { border-bottom: 1px solid var(--line); padding: .55rem; text-align: left; vertical-align: top; }
+            th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+
+            form { margin: .5rem 0; }
+            input, select, textarea { padding: .5rem; font: inherit; color: var(--text);
+                   background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+            button, .button { display: inline-block; padding: .5rem 1rem; font: inherit; cursor: pointer;
+                   border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent);
+                   text-decoration: none; }
+            .who button { padding: .3rem .7rem; background: transparent; color: var(--text);
+                   border: 1px solid var(--line); }
             .field { display: block; width: 100%; max-width: 500px; box-sizing: border-box; margin: .2rem 0 .8rem; }
-            .error { color: #c62828; font-weight: bold; }
-            .ok { color: #2e7d32; font-weight: bold; }
-            .hint { color: #888; font-size: .9rem; }
+
+            .error { color: var(--red); font-weight: bold; }
+            .ok { color: var(--green); font-weight: bold; }
+            .hint { color: var(--muted); font-size: .9rem; }
+            .badge { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .85rem; }
+            .badge.new { background: #dbeafe; color: #1e40af; }
+            .badge.in_progress { background: #fef3c7; color: #92400e; }
+            .badge.closed { background: #e5e7eb; color: #374151; }
         </style>
     </head>
     <body>
     HTML;
 
     modeBanner();
-    nav($user);
+    pageHeader($user);
+    echo '<main>';
+}
+
+// Метка статуса заявки цветом.
+function statusBadge(string $status): string
+{
+    return '<span class="badge ' . html($status) . '">' . html(STATUS_LABEL[$status] ?? $status) . '</span>';
 }
 
 function modeBanner(): void
@@ -114,14 +164,16 @@ function modeBanner(): void
 
 // Меню только для удобства. Защиту даёт проверка прав на каждой странице:
 // раздел без ссылки в меню всё равно можно открыть по адресу.
-function nav(?array $user): void
+function pageHeader(?array $user): void
 {
-    echo '<nav>';
+    echo '<header><div class="bar">';
+    echo '<a class="brand" href="/"><img src="/logo.svg" width="32" height="32" alt="">Служба поддержки</a>';
     if ($user === null) {
-        echo '<a href="index.php">Вход</a></nav>';
+        echo '</div></header>';
         return;
     }
 
+    $current = basename($_SERVER['SCRIPT_NAME'] ?? '');
     $links = [
         'my.php' => ['Моя страница', null],
         'tickets.php' => ['Все заявки', 'ticket.view_all'],
@@ -129,13 +181,16 @@ function nav(?array $user): void
         'logs.php' => ['Журнал действий', 'log.view'],
         'errors.php' => ['Журнал ошибок', 'error.view'],
     ];
+    echo '<nav>';
     foreach ($links as $page => [$label, $permission]) {
         if ($permission === null || hasPermission($user, $permission)) {
-            echo '<a href="' . $page . '">' . $label . '</a>';
+            $class = $page === $current ? ' class="active"' : '';
+            echo '<a href="' . $page . '"' . $class . '>' . $label . '</a>';
         }
     }
-    echo '<form method="post" action="logout.php">'
-        . html($user['username']) . ' (' . html($user['role']) . ') '
-        . '<button type="submit">Выйти</button></form>';
     echo '</nav>';
+    echo '<form class="who" method="post" action="logout.php">'
+        . html($user['username']) . ' · ' . html($user['role'])
+        . ' <button type="submit">Выйти</button></form>';
+    echo '</div></header>';
 }

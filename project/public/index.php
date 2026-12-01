@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 pageStart('Вход');
 ?>
-<h1>Служба поддержки</h1>
+<h1>Вход</h1>
 <p>Войдите, чтобы создать заявку или посмотреть свои заявки.</p>
 <?php if ($error !== null): ?>
     <p class="error"><?= html($error) ?></p>

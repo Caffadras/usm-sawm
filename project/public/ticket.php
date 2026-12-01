@@ -53,7 +53,7 @@ pageStart('Заявка №' . $id, $user);
     <?php if ($canUpdate): ?>
         <tr><th>Телефон автора</th><td><?= html(decrypt($ticket['phone_encrypted'])) ?: 'не указан' ?></td></tr>
     <?php endif; ?>
-    <tr><th>Статус</th><td><?= html(STATUS_LABEL[$ticket['status']]) ?></td></tr>
+    <tr><th>Статус</th><td><?= statusBadge($ticket['status']) ?></td></tr>
     <tr><th>Создана</th><td><?= html($ticket['created_at']) ?></td></tr>
 </table>
 

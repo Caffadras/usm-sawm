@@ -70,7 +70,7 @@ pageStart('Моя страница', $user);
 
 <?php if ($canCreate): ?>
     <h2>Мои заявки</h2>
-    <p><a href="new.php">+ Новая заявка</a></p>
+    <p><a class="button" href="new.php">+ Новая заявка</a></p>
 
     <form method="get">
         <input name="q" value="<?= attr($query) ?>" placeholder="Поиск по теме">
@@ -86,7 +86,7 @@ pageStart('Моя страница', $user);
                 <tr>
                     <td><?= (int) $ticket['id'] ?></td>
                     <td><a href="ticket.php?id=<?= (int) $ticket['id'] ?>"><?= html((string) $ticket['subject']) ?></a></td>
-                    <td><?= html(STATUS_LABEL[$ticket['status']] ?? (string) $ticket['status']) ?></td>
+                    <td><?= statusBadge((string) $ticket['status']) ?></td>
                     <td><?= html((string) $ticket['created_at']) ?></td>
                 </tr>
             <?php endforeach; ?>

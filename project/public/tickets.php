@@ -20,7 +20,7 @@ pageStart('Все заявки', $user);
             <td><?= (int) $ticket['id'] ?></td>
             <td><a href="ticket.php?id=<?= (int) $ticket['id'] ?>"><?= html($ticket['subject']) ?></a></td>
             <td><?= html($ticket['username']) ?></td>
-            <td><?= html(STATUS_LABEL[$ticket['status']]) ?></td>
+            <td><?= statusBadge($ticket['status']) ?></td>
             <td><?= html($ticket['created_at']) ?></td>
         </tr>
     <?php endforeach; ?>
