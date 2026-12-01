@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Страница-«убежище». Статическая нарочно: нет PHP, базы, сессии, внешних
+  файлов. Она откроется, даже если сломано всё остальное. Ссылки абсолютные,
+  потому что страницу отдают на любом URL.
+-->
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Ошибка</title>
+    <style>
+        :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+        body { max-width: 600px; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+        a.button { display: inline-block; padding: .5rem 1rem; border: 1px solid #8888; border-radius: .4rem; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Что-то пошло не так</h1>
+    <p>Страница не найдена, или на сервере произошла ошибка.
+    Ошибка уже записана в журнал. Ваши данные в безопасности.</p>
+
+    <h2>Что можно сделать</h2>
+    <ul>
+        <li>Вернуться на главную страницу и попробовать ещё раз.</li>
+        <li>Проверить адрес страницы, если вы вводили его вручную.</li>
+        <li>Если ошибка повторяется, сообщите администратору, что вы делали и в какое время.</li>
+    </ul>
+
+    <p><a class="button" href="/">Вернуться на главную</a></p>
+</body>
+</html>

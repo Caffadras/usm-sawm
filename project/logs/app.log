@@ -1,0 +1,4 @@
+{"time":"2026-12-01T10:32:45+02:00","event":"mode.change","user_id":null,"role":null,"ip":"127.0.0.0","method":"GET","path":"/mode.php","vulnerable":true}
+{"time":"2026-12-01T10:32:46+02:00","event":"mode.change","user_id":null,"role":null,"ip":"127.0.0.0","method":"GET","path":"/mode.php","vulnerable":false}
+{"time":"2026-12-01T10:33:01+02:00","event":"login.failed","user_id":null,"role":null,"ip":"127.0.0.0","method":"POST","path":"/"}
+{"time":"2026-12-01T10:33:03+02:00","event":"mode.change","user_id":null,"role":null,"ip":"127.0.0.0","method":"GET","path":"/mode.php","vulnerable":true}
